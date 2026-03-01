@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CryptoPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">₿ CryptoPulse</div>
+    <div class="header-meta">
+      <span id="last-updated">Fetching data...</span>
+      <span class="refresh-badge">● LIVE</span>
+      <!-- Dark/Light Toggle -->
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme" onclick="toggleTheme()">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="error-banner hidden">
+      <span>⚠ Failed to fetch market data. Retrying...</span>
+      <button onclick="dismissError()">✕</button>
+    </div>
+
+    <!-- Controls Row: Search + Sort -->
+    <div class="controls-row">
+      <div class="search-bar-wrapper">
+        <div class="search-icon">⌕</div>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search cryptocurrencies..."
+          oninput="handleSearch()"
+        />
+      </div>
+
+      <div class="sort-controls">
+        <span class="sort-label">Sort by</span>
+        <div class="sort-buttons">
+          <button class="sort-btn active" data-sort="market_cap" onclick="setSort('market_cap')">Mkt Cap</button>
+          <button class="sort-btn" data-sort="current_price" onclick="setSort('current_price')">Price</button>
+          <button class="sort-btn" data-sort="price_change_percentage_24h" onclick="setSort('price_change_percentage_24h')">24h %</button>
+        </div>
+        <button class="sort-dir-btn" id="sort-dir-btn" onclick="toggleSortDir()" title="Toggle sort direction">↓</button>
+      </div>
+    </div>
+
+    <!-- Watchlist Section -->
+    <section id="watchlist-section" class="hidden">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-icon gold">★</span>
+          <h2 class="section-title gold">Watchlist</h2>
+        </div>
+        <span class="coin-count" id="watchlist-count">0 coins</span>
+      </div>
+      <div class="card-grid" id="watchlist-grid"></div>
+    </section>
+
+    <!-- Market Overview Section -->
+    <section id="market-section">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-icon">◈</span>
+          <h2 class="section-title">Market Overview</h2>
+        </div>
+        <span class="coin-count" id="coin-count">Loading...</span>
+      </div>
+      <div class="card-grid" id="market-grid">
+        <div class="crypto-card skeleton-card"></div>
+        <div class="crypto-card skeleton-card"></div>
+        <div class="crypto-card skeleton-card"></div>
+        <div class="crypto-card skeleton-card"></div>
+        <div class="crypto-card skeleton-card"></div>
+        <div class="crypto-card skeleton-card"></div>
+        <div class="crypto-card skeleton-card"></div>
+        <div class="crypto-card skeleton-card"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Tooltip (shared, moves with hover) -->
+  <div class="coin-tooltip hidden" id="coin-tooltip">
+    <div class="tooltip-row">
+      <span class="tooltip-label">Volume 24h</span>
+      <span class="tooltip-val" id="tt-volume">—</span>
+    </div>
+    <div class="tooltip-row">
+      <span class="tooltip-label">All-Time High</span>
+      <span class="tooltip-val" id="tt-ath">—</span>
+    </div>
+    <div class="tooltip-row">
+      <span class="tooltip-label">Circulating Supply</span>
+      <span class="tooltip-val" id="tt-supply">—</span>
+    </div>
+    <div class="tooltip-row">
+      <span class="tooltip-label">ATH Change</span>
+      <span class="tooltip-val" id="tt-ath-change">—</span>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      Data from
+      <a href="https://www.coingecko.com" target="_blank">CoinGecko</a>
+      · Refreshes every 30s
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
